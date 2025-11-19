@@ -39,7 +39,6 @@ const Navigation = () => {
               <h1 className="text-xl font-bold text-primary group-hover:text-secondary transition-colors">
                 Arunodaya Degree College
               </h1>
-              <p className="text-xs text-muted-foreground">ಆರುಣೋದಯ ಡಿಗ್ರೀ ಕಾಲೇಜು</p>
             </div>
           </Link>
 
