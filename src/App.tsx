@@ -17,6 +17,7 @@ const Courses = lazy(() => import("./pages/Courses"));
 const CoursesArts = lazy(() => import("./pages/CoursesArts"));
 const CoursesScience = lazy(() => import("./pages/CoursesScience"));
 const CoursesCommerce = lazy(() => import("./pages/CoursesCommerce"));
+const CoursesBBA = lazy(() => import("./pages/CoursesBBA"));
 const Admissions = lazy(() => import("./pages/Admissions"));
 const Faculty = lazy(() => import("./pages/Faculty"));
 const Contact = lazy(() => import("./pages/Contact"));
@@ -43,6 +44,7 @@ const App = () => (
                   <Route path="/courses/arts" element={<CoursesArts />} />
                   <Route path="/courses/science" element={<CoursesScience />} />
                   <Route path="/courses/commerce" element={<CoursesCommerce />} />
+                  <Route path="/courses/bba" element={<CoursesBBA />} />
                   <Route path="/admissions" element={<Admissions />} />
                   <Route path="/faculty" element={<Faculty />} />
                   <Route path="/contact" element={<Contact />} />

@@ -22,6 +22,7 @@ const Navigation = () => {
         { name: "Bachelor of Arts", path: "/courses/arts" },
         { name: "Bachelor of Science", path: "/courses/science" },
         { name: "Bachelor of Commerce", path: "/courses/commerce" },
+        { name: "Bachelor of Business Administration", path: "/courses/bba" },
       ],
     },
     { name: "Admissions", path: "/admissions" },

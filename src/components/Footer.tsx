@@ -85,6 +85,11 @@ const Footer = () => {
                   Bachelor of Commerce
                 </Link>
               </li>
+              <li>
+                <Link to="/courses/bba" className="text-sm hover:text-accent transition-colors">
+                  Bachelor of Business Administration
+                </Link>
+              </li>
             </ul>
           </div>
 

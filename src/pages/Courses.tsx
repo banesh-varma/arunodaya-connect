@@ -30,6 +30,14 @@ const Courses = () => {
       color: "secondary",
       subjects: ["Accounting", "Finance", "Business Management", "Taxation", "Marketing"],
     },
+    {
+      icon: Briefcase,
+      title: "Bachelor of Business Administration (B.B.A.)",
+      description: "Professional business degree focusing on management, marketing and entrepreneurship",
+      path: "/courses/bba",
+      color: "accent",
+      subjects: ["Business Administration", "Finance", "Human Resource", "Entrepreneurship"],
+    },
   ];
 
   return (
@@ -112,6 +120,17 @@ const Courses = () => {
                 <div>
                   <div className="text-3xl font-bold text-success mb-2">95%</div>
                   <p className="text-muted-foreground">Student Satisfaction</p>
+                </div>
+              </div>
+
+              <div className="mt-8 text-center">
+                <p className="text-lg font-semibold text-primary mb-2">Admissions & Enquiries</p>
+                <p className="text-muted-foreground mb-1">Email: <a href="mailto:sriarunodayacollege@gmail.com" className="text-primary underline">sriarunodayacollege@gmail.com</a></p>
+                <p className="text-muted-foreground mb-3">DOST Code: <span className="font-semibold">11061</span></p>
+                <div className="flex justify-center">
+                  <Link to="/contact">
+                    <Button variant="secondary">Contact Admissions</Button>
+                  </Link>
                 </div>
               </div>
             </CardContent>

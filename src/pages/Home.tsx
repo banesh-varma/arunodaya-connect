@@ -59,7 +59,7 @@ const Home = () => {
                 Empowering minds, shaping futures. Join us in our journey of academic excellence and holistic development.
               </p>
               <div className="flex flex-wrap gap-4">
-                <Link to="/admissions">
+                {/* <Link to="/admissions">
                   <Button size="lg" variant="secondary" className="font-semibold">
                     Apply Now
                   </Button>
@@ -68,7 +68,7 @@ const Home = () => {
                   <Button size="lg" variant="outline" className="bg-transparent border-2 border-primary-foreground text-primary-foreground hover:bg-primary-foreground hover:text-primary">
                     Learn More
                   </Button>
-                </Link>
+                </Link> */}
               </div>
             </motion.div>
 
@@ -154,6 +154,142 @@ const Home = () => {
           </div>
         </div>
       </section>
+
+      {/* Testimonials Section */}
+      <section className="py-20 bg-muted">
+        <div className="container mx-auto px-4 text-center mb-12">
+          <h2 className="text-3xl md:text-4xl font-bold text-primary mb-4">
+            What Our Students Say
+          </h2>
+          <p className="text-muted-foreground max-w-2xl mx-auto">
+            Hear from students who built their career with us
+          </p>
+        </div>
+
+        <div className="overflow-hidden px-4">
+          <motion.div
+            className="flex gap-8 will-change-transform"
+            animate={{ x: ["0%", "-50%"] }}
+            transition={{ duration: 10, repeat: Infinity, ease: "linear" }}
+          >
+            {(() => {
+              const items = [
+                {
+                  name: "Rahul",
+                  review:
+                    "The college environment and faculty helped me build strong technical skills.",
+                },
+                {
+                  name: "Swathi",
+                  review:
+                    "Great campus, amazing learning experience, and excellent placement support!",
+                },
+                {
+                  name: "Arjun",
+                  review: "Best college for Computer Science students!",
+                },
+                {
+                  name: "Rahul",
+                  review:
+                    "The college environment and faculty helped me build strong technical skills.",
+                },
+                {
+                  name: "Swathii",
+                  review:
+                    "Great campus, amazing learning experience, and excellent placement support!",
+                },
+                {
+                  name: "Arjunn",
+                  review: "Best college for Computer Science students!",
+                },
+              ];
+              return items.concat(items).map((t, i) => (
+                <Card
+                  key={i}
+                  className="min-w-[280px] flex-shrink-0 p-6 shadow-lg bg-white rounded-xl border"
+                >
+                  <CardTitle className="text-xl mb-2">{t.name}</CardTitle>
+                  <CardDescription className="text-base">{t.review}</CardDescription>
+                </Card>
+              ));
+            })()}
+          </motion.div>
+        </div>
+      </section>
+
+      {/* Photo Gallery Section */}
+      <section className="py-20 bg-background">
+        <div className="container mx-auto px-4 text-center mb-12">
+          <h2 className="text-3xl md:text-4xl font-bold text-primary mb-4">
+            Campus Photo Gallery
+          </h2>
+          <p className="text-muted-foreground max-w-2xl mx-auto text-lg">
+            Explore our vibrant campus life, modern classrooms, labs, and events
+          </p>
+        </div>
+
+        <div className="container mx-auto px-4 grid sm:grid-cols-2 md:grid-cols-3 gap-6">
+          {[
+            "https://images.unsplash.com/photo-1529156069898-49953e39b3ac?auto=format&fit=crop&w=800&q=60",
+            "https://images.unsplash.com/photo-1523580494863-6f3031224c94?auto=format&fit=crop&w=800&q=60",
+            "https://images.unsplash.com/photo-1524995997946-a1c2e315a42f?auto=format&fit=crop&w=800&q=60",
+            "https://images.unsplash.com/photo-1507537297725-24a1c029d3ca?auto=format&fit=crop&w=800&q=60",
+            "https://images.unsplash.com/photo-1523240795612-9a054b0db644?auto=format&fit=crop&w=800&q=60",
+            "https://images.unsplash.com/photo-1503676260728-1c00da094a0b?auto=format&fit=crop&w=800&q=60",
+          ].map((img, i) => (
+            <motion.div
+              key={i}
+              initial={{ opacity: 0, scale: 0.9 }}
+              whileInView={{ opacity: 1, scale: 1 }}
+              viewport={{ once: true }}
+              transition={{ duration: 0.5, delay: i * 0.1 }}
+              className="overflow-hidden rounded-xl shadow-lg group"
+            >
+              <img
+                src={img}
+                className="w-full h-64 object-cover transition-transform duration-500 group-hover:scale-110"
+              />
+            </motion.div>
+          ))}
+        </div>
+      </section>
+
+
+      {/* Recruiters Section */}
+      <section className="py-20 bg-muted/50">
+        <div className="container mx-auto px-4 text-center mb-10">
+          <h2 className="text-3xl md:text-4xl font-bold text-primary mb-4">
+            Our Top Recruiters
+          </h2>
+          <p className="text-muted-foreground max-w-2xl mx-auto">
+            Leading companies visiting our campus for placements
+          </p>
+        </div>
+
+        {/* Sliding Logos */}
+        <div className="overflow-hidden">
+          <motion.div
+            className="flex gap-12 items-center"
+            animate={{ x: ["0%", "-100%"] }}
+            transition={{ repeat: Infinity, duration: 20, ease: "linear" }}
+          >
+            {[1, 2, 3, 4, 5, 6,7,8].map((logo) => (
+              <div
+                key={logo}
+                className="h-20 w-40 bg-white shadow-md rounded-xl flex items-center justify-center"
+              >
+                {/* <h1>Wipro</h1> */}
+                <img
+                  src={`https://via.placeholder.com/150?text=Company+${logo}`}
+                  className="h-12 object-contain"
+                  alt={logo.toString()}
+                />
+              </div>
+            ))}
+          </motion.div>
+        </div>
+      </section>
+
 
       {/* CTA Section */}
       <section className="py-20 bg-gradient-to-r from-secondary to-primary text-primary-foreground">
