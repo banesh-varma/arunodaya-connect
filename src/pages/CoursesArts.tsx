@@ -4,11 +4,11 @@ import { BookOpen, Clock, GraduationCap, CheckCircle } from "lucide-react";
 
 const CoursesArts = () => {
   const subjects = [
-    { name: "English", description: "Literature, Language, and Communication Skills" },
-    { name: "History", description: "World History, Indian History, and Cultural Studies" },
     { name: "Political Science", description: "Political Theory, Comparative Politics, and International Relations" },
-    { name: "Sociology", description: "Social Theory, Research Methods, and Social Issues" },
     { name: "Economics", description: "Micro & Macro Economics, Development Economics" },
+    { name: "Public Administration", description: "management and implementation of public policies and government programs" },
+    // { name: "History", description: "World History, Indian History, and Cultural Studies" },
+    // { name: "Sociology", description: "Social Theory, Research Methods, and Social Issues" },
   ];
 
   const features = [

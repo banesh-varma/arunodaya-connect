@@ -4,8 +4,53 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import { MapPin, Phone, Mail, Clock } from "lucide-react";
+import { useState } from "react";
 
 const Contact = () => {
+  const [form, setForm] = useState({
+    name: "",
+    email: "",
+    phone: "",
+    subject: "",
+    message: ""
+  })
+
+  // Validation state
+  const [errors, setErrors] = useState<any>({});
+
+  // Handle input changes
+  const handleChange = (
+    e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>
+  ) => {
+    const { name, value } = e.target;
+    setForm((prev) => ({
+      ...prev,
+      [name]: value,
+    }));
+  };
+
+  // Validate form fields
+  const validateForm = () => {
+    let tempErrors: any = {};
+
+    if (!form.name.trim()) tempErrors.name = "Name is required";
+    if (!form.email.trim()) tempErrors.email = "Email is required";
+    else if (!/^\S+@\S+\.\S+$/.test(form.email))
+      tempErrors.email = "Invalid email format";
+
+    if (!form.phone.trim()) tempErrors.phone = "Phone number is required";
+    else if (!/^[0-9]{10}$/.test(form.phone))
+      tempErrors.phone = "Phone must be 10 digits";
+
+    if (!form.subject.trim()) tempErrors.subject = "Subject is required";
+
+    if (!form.message.trim()) tempErrors.message = "Message is required";
+
+    setErrors(tempErrors);
+
+    return Object.keys(tempErrors).length === 0;
+  };
+
   const contactInfo = [
     {
       icon: MapPin,
@@ -15,12 +60,12 @@ const Contact = () => {
     {
       icon: Phone,
       title: "Phone",
-      content: "+91 (040) 1234-5678\n+91 (040) 8765-4321",
+      content: "040-29559949, 7799977023, 9951178206, 9949139275, 7799977025",
     },
     {
       icon: Mail,
       title: "Email",
-      content: "info@arunodaya.edu.in\nadmissions@arunodaya.edu.in",
+      content: "sriarunodayacolleges@gmail.com",
     },
     {
       icon: Clock,
@@ -28,6 +73,40 @@ const Contact = () => {
       content: "Monday - Friday: 9:00 AM - 5:00 PM\nSaturday: 9:00 AM - 1:00 PM",
     },
   ];
+
+  const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
+    e.preventDefault();
+
+    if (!validateForm()) return;
+
+    try {
+      await fetch(
+        "https://script.google.com/macros/s/AKfycbw4ODReGfk0KRQnfyQGPYDuA_Ks9UIqwPrFCK-4dmkFbwr-69qZc9TBQ0aJTr7wrXP_/exec",
+        {
+          method: "POST",
+          mode: "no-cors",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(form),
+        }
+      );
+
+      alert("✅ Message sent successfully!");
+
+      // Reset form
+      setForm({
+        name: "",
+        email: "",
+        phone: "",
+        subject: "",
+        message: "",
+      });
+
+      setErrors({});
+    } catch (error) {
+      console.error("Error:", error);
+      alert("⚠️ Failed to send message.");
+    }
+  };
 
   return (
     <div className="min-h-screen py-12">
@@ -80,37 +159,81 @@ const Contact = () => {
                 <CardTitle>Send us a Message</CardTitle>
               </CardHeader>
               <CardContent>
-                <form className="space-y-4">
-                  <div className="grid md:grid-cols-2 gap-4">
-                    <div>
-                      <label className="text-sm font-medium mb-2 block">First Name</label>
-                      <Input placeholder="John" />
-                    </div>
-                    <div>
-                      <label className="text-sm font-medium mb-2 block">Last Name</label>
-                      <Input placeholder="Doe" />
-                    </div>
-                  </div>
-                  <div>
-                    <label className="text-sm font-medium mb-2 block">Email</label>
-                    <Input type="email" placeholder="john.doe@example.com" />
-                  </div>
-                  <div>
-                    <label className="text-sm font-medium mb-2 block">Phone</label>
-                    <Input type="tel" placeholder="+91 1234567890" />
-                  </div>
-                  <div>
-                    <label className="text-sm font-medium mb-2 block">Subject</label>
-                    <Input placeholder="How can we help you?" />
-                  </div>
-                  <div>
-                    <label className="text-sm font-medium mb-2 block">Message</label>
-                    <Textarea placeholder="Write your message here..." rows={5} />
-                  </div>
-                  <Button type="submit" className="w-full" size="lg">
-                    Send Message
-                  </Button>
-                </form>
+                {/* Contact Form */}
+          <form onSubmit={handleSubmit} className="space-y-6 max-w-3xl mx-auto">
+          {/* NAME */}
+          <div>
+              <label className="font-medium">Full Name</label>
+            <Input
+                type="text"
+                name="name"
+                value={form.name}
+                onChange={handleChange}
+                placeholder="Enter your full name"
+              />
+              {errors.name && <p className="text-red-500 text-sm">{errors.name}</p>}
+            </div>
+
+            {/* EMAIL */}
+            <div>
+              <label className="font-medium">Email</label>
+              <Input
+                type="email"
+                name="email"
+                value={form.email}
+                onChange={handleChange}
+                placeholder="your@email.com"
+              />
+              {errors.email && <p className="text-red-500 text-sm">{errors.email}</p>}
+            </div>
+
+            {/* PHONE */}
+            <div>
+              <label className="font-medium">Phone Number</label>
+              <Input
+                type="tel"
+                name="phone"
+                value={form.phone}
+                onChange={handleChange}
+                placeholder="9876543210"
+              />
+              {errors.phone && <p className="text-red-500 text-sm">{errors.phone}</p>}
+            </div>
+
+            {/* SUBJECT */}
+            <div>
+              <label className="font-medium">Subject</label>
+              <Input
+                type="text"
+                name="subject"
+                value={form.subject}
+                onChange={handleChange}
+                placeholder="What is this about?"
+              />
+              {errors.subject && (
+                <p className="text-red-500 text-sm">{errors.subject}</p>
+              )}
+            </div>
+
+            {/* MESSAGE */}
+            <div>
+              <label className="font-medium">Message</label>
+              <Textarea
+                name="message"
+                value={form.message}
+                onChange={handleChange}
+                placeholder="Write your message..."
+                className="min-h-[150px]"
+              />
+              {errors.message && (
+                <p className="text-red-500 text-sm">{errors.message}</p>
+              )}
+            </div>
+
+            <Button type="submit" className="w-full" size="lg">
+              Send Message
+            </Button>
+          </form>
               </CardContent>
             </Card>
           </motion.div>
@@ -127,25 +250,15 @@ const Contact = () => {
                 <CardTitle>Our Location</CardTitle>
               </CardHeader>
               <CardContent>
-                <div className="h-[400px] rounded-lg overflow-hidden border-2 border-border">
+                <div className="h-[400px] rounded-lg border-2 border-border">
                   <div className="w-full h-full bg-muted flex items-center justify-center">
-                    <div className="text-center p-6">
-                      <MapPin className="h-12 w-12 text-primary mx-auto mb-4" />
-                      <h4 className="font-semibold text-lg mb-2">Arunodaya Degree College</h4>
-                      <p className="text-muted-foreground mb-4">
-                        Hyderabad, Telangana, India
-                      </p>
-                      <a
-                        href="https://www.google.com/maps/search/Hyderabad+Telangana+India"
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="inline-flex items-center gap-2 text-primary hover:text-primary/80 transition-colors font-medium"
-                      >
-                        View on Google Maps
-                        <svg className="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                          <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" />
-                        </svg>
-                      </a>
+                    <div className="text-center h-full w-full">
+                       <iframe
+                    title="Hyderabad Degree College Location"
+                    src="https://www.google.com/maps?q=17.3699226,78.5200556&z=17&output=embed"
+                    className="w-full h-full rounded-xl border-0"
+                    loading="lazy"
+                  ></iframe>
                     </div>
                   </div>
                 </div>
@@ -155,7 +268,7 @@ const Contact = () => {
         </div>
 
         {/* Visit Us CTA */}
-        <motion.div
+        {/* <motion.div
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.6 }}
@@ -172,7 +285,7 @@ const Contact = () => {
               </Button>
             </CardContent>
           </Card>
-        </motion.div>
+        </motion.div> */}
       </div>
     </div>
   );

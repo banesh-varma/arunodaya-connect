@@ -36,10 +36,11 @@ const Navigation = () => {
         <div className="flex items-center justify-between h-20">
           <Link to="/" className="flex items-center gap-3 group">
             <img src={logo} alt="Arunodaya Degree College Logo" className="h-14 w-14 object-contain" />
-            <div className="hidden md:block">
+            <div className="">
               <h1 className="text-xl font-bold text-primary group-hover:text-secondary transition-colors">
                 Arunodaya Degree College
               </h1>
+              <p>DostCode - 11061</p>
             </div>
           </Link>
 

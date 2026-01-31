@@ -4,12 +4,12 @@ import { Briefcase, Clock, GraduationCap, CheckCircle } from "lucide-react";
 
 const CoursesCommerce = () => {
   const subjects = [
-    { name: "Financial Accounting", description: "Principles of Accounting, Financial Statements, and Bookkeeping" },
-    { name: "Business Management", description: "Management Principles, Organizational Behavior, and Business Strategy" },
-    { name: "Economics", description: "Micro & Macro Economics, Economic Development, and Business Economics" },
-    { name: "Taxation", description: "Income Tax, GST, Corporate Taxation, and Tax Planning" },
-    { name: "Banking & Finance", description: "Financial Markets, Banking Operations, and Investment Management" },
-    { name: "Marketing", description: "Marketing Principles, Consumer Behavior, and Digital Marketing" },
+    { name: "General", description: "Principles of Accounting, Financial Statements, and Bookkeeping" },
+    { name: "Computer Appilication", description: "Management Principles, Organizational Behavior, and Business Strategy" },
+    // { name: "Economics", description: "Micro & Macro Economics, Economic Development, and Business Economics" },
+    // { name: "Taxation", description: "Income Tax, GST, Corporate Taxation, and Tax Planning" },
+    // { name: "Banking & Finance", description: "Financial Markets, Banking Operations, and Investment Management" },
+    // { name: "Marketing", description: "Marketing Principles, Consumer Behavior, and Digital Marketing" },
   ];
 
   const features = [

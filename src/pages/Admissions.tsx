@@ -113,7 +113,7 @@ const Admissions = () => {
           </motion.div>
 
           {/* Quick Actions */}
-          <motion.div
+          {/* <motion.div
             initial={{ opacity: 0, x: 20 }}
             whileInView={{ opacity: 1, x: 0 }}
             transition={{ duration: 0.6 }}
@@ -138,7 +138,7 @@ const Admissions = () => {
                 </Button>
               </CardContent>
             </Card>
-          </motion.div>
+          </motion.div> */}
         </div>
 
         {/* Admission Timeline */}

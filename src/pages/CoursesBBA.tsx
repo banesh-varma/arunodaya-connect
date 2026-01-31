@@ -4,11 +4,11 @@ import { Briefcase, Clock, GraduationCap, CheckCircle } from "lucide-react";
 
 const CoursesBBA = () => {
   const subjects = [
-    { name: "Business Management", description: "Core management principles and organizational behavior" },
-    { name: "Marketing", description: "Marketing strategies, digital marketing and consumer behaviour" },
-    { name: "Finance", description: "Financial accounting, corporate finance and banking" },
-    { name: "Human Resource", description: "HRM, labor laws and organisational development" },
-    { name: "Entrepreneurship", description: "Startup fundamentals, business planning and incubation" },
+    { name: "Business Administration", description: "Core Administration  principles and organizational behavior" },
+    // { name: "Marketing", description: "Marketing strategies, digital marketing and consumer behaviour" },
+    // { name: "Finance", description: "Financial accounting, corporate finance and banking" },
+    // { name: "Human Resource", description: "HRM, labor laws and organisational development" },
+    // { name: "Entrepreneurship", description: "Startup fundamentals, business planning and incubation" },
   ];
 
   const features = [

@@ -100,16 +100,16 @@ const Footer = () => {
               <li className="flex items-start gap-2">
                 <MapPin className="h-5 w-5 flex-shrink-0 mt-0.5" />
                 <span className="text-sm">
-                  Hyderabad, Telangana, India
+                  Dilsukhnagar, Hyderabad, Telangana, India
                 </span>
               </li>
               <li className="flex items-center gap-2">
                 <Phone className="h-5 w-5 flex-shrink-0" />
-                <span className="text-sm">+91 (040) 1234-5678</span>
+                <span className="text-sm">040-29559949, 7799977023, 9951178206, 9949139275, 7799977025</span>
               </li>
               <li className="flex items-center gap-2">
                 <Mail className="h-5 w-5 flex-shrink-0" />
-                <span className="text-sm">info@arunodaya.edu.in</span>
+                <span className="text-sm">sriarunodayacolleges@gmail.com</span>
               </li>
             </ul>
           </div>

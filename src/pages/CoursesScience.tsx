@@ -4,12 +4,12 @@ import { FlaskConical, Clock, GraduationCap, CheckCircle } from "lucide-react";
 
 const CoursesScience = () => {
   const subjects = [
-    { name: "Physics", description: "Classical Mechanics, Electromagnetism, Quantum Physics" },
-    { name: "Chemistry", description: "Organic, Inorganic, Physical, and Analytical Chemistry" },
     { name: "Mathematics", description: "Calculus, Algebra, Statistics, and Applied Mathematics" },
+    { name: "Statistics", description: "Plant Biology, Ecology, Genetics, and Biotechnology" },
     { name: "Computer Science", description: "Programming, Data Structures, Algorithms, and Software Development" },
-    { name: "Botany", description: "Plant Biology, Ecology, Genetics, and Biotechnology" },
-    { name: "Zoology", description: "Animal Biology, Physiology, Ecology, and Evolution" },
+    { name: "Physics", description: "Classical Mechanics, Electromagnetism, Quantum Physics" },
+    { name: "Data Science", description: "Organic, Inorganic, Physical, and Analytical Chemistry" },
+    // { name: "Zoology", description: "Animal Biology, Physiology, Ecology, and Evolution" },
   ];
 
   const features = [
