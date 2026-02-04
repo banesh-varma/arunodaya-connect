@@ -154,9 +154,9 @@ const Contact = () => {
             transition={{ duration: 0.6 }}
             viewport={{ once: true }}
           >
-            <Card>
+            <Card className="bg-gradient-to-br from-blue-50 to-indigo-50 dark:from-slate-900 dark:to-slate-800 border-indigo-200 dark:border-slate-700">
               <CardHeader>
-                <CardTitle>Send us a Message</CardTitle>
+                <CardTitle className="text-transparent bg-clip-text bg-gradient-to-r from-blue-600 to-indigo-600">Send us a Message</CardTitle>
               </CardHeader>
               <CardContent>
                 {/* Contact Form */}
@@ -245,23 +245,17 @@ const Contact = () => {
             transition={{ duration: 0.6 }}
             viewport={{ once: true }}
           >
-            <Card className="h-full">
+            <Card className="h-full bg-gradient-to-br from-blue-50 to-indigo-50 dark:from-slate-900 dark:to-slate-800 border-indigo-200 dark:border-slate-700">
               <CardHeader>
-                <CardTitle>Our Location</CardTitle>
+                <CardTitle className="text-transparent bg-clip-text bg-gradient-to-r from-blue-600 to-indigo-600">Our Location</CardTitle>
               </CardHeader>
-              <CardContent>
-                <div className="h-[400px] rounded-lg border-2 border-border">
-                  <div className="w-full h-full bg-muted flex items-center justify-center">
-                    <div className="text-center h-full w-full">
-                       <iframe
-                    title="Hyderabad Degree College Location"
-                    src="https://www.google.com/maps?q=17.3699226,78.5200556&z=17&output=embed"
-                    className="w-full h-full rounded-xl border-0"
-                    loading="lazy"
-                  ></iframe>
-                    </div>
-                  </div>
-                </div>
+              <CardContent className="p-0">
+                <iframe
+                  title="Hyderabad Degree College Location"
+                  src="https://www.google.com/maps?q=17.3699226,78.5200556&z=17&output=embed"
+                  className="w-full h-[500px] rounded-b-lg border-0"
+                  loading="lazy"
+                ></iframe>
               </CardContent>
             </Card>
           </motion.div>

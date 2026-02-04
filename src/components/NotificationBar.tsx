@@ -17,7 +17,7 @@ const NotificationBar = () => {
         <div className="flex items-center gap-2 flex-1">
           <Bell className="h-4 w-4 animate-pulse" />
           <p className="text-sm font-medium">
-            <span className="hidden sm:inline">🎓 Admissions Open for 2025-26 Academic Year! </span>
+            <span className="hidden sm:inline">🎓 Admissions Open for 2026-27 Academic Year! </span>
             <span className="font-semibold">Apply Now</span> - Limited Seats Available
           </p>
         </div>
