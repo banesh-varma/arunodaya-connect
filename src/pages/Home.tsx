@@ -4,34 +4,51 @@ import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { BookOpen, Award, Users, Building2, GraduationCap, Trophy } from "lucide-react";
 import logo from "@/assets/college-logo.jpeg";
+import img8 from "@/assets/img8.jpg";
+import img1 from "@/assets/img1.jpg";
+import img2 from "@/assets/img2.jpg";
+import img3 from "@/assets/img3.jpg";
+import img4 from "@/assets/img4.jpg";
+import img5 from "@/assets/img5.jpg";
+import img6 from "@/assets/img6.jpg";
+import img7 from "@/assets/img7.jpg";
+import bg from "@/assets/bg.jpg";
+import industry_recognition from "@/assets/industry_recognition.jpg";
+import quality_education from "@/assets/quality_education.jpg";
+import experience from "@/assets/experience.jpg";
+import f4 from "@/assets/f4.jpg";
 
 const Home = () => {
   const stats = [
-    { icon: Users, label: "Students", value: "2000+" },
-    { icon: BookOpen, label: "Courses", value: "15+" },
-    { icon: Award, label: "Faculty Members", value: "50+" },
-    { icon: Trophy, label: "Years of Excellence", value: "25+" },
+    { icon: Users, label: "Students", value: "1500+" },
+    { icon: BookOpen, label: "Courses", value: "10+" },
+    { icon: Award, label: "Faculty Members", value: "15+" },
+    { icon: Trophy, label: "Years of Excellence", value: "20+" },
   ];
 
   const features = [
     {
       icon: GraduationCap,
       title: "Quality Education",
+      img : quality_education,
       description: "Comprehensive curriculum aligned with modern industry standards",
     },
     {
       icon: Users,
       title: "Experienced Faculty",
+      img : experience,
       description: "Learn from qualified professors with years of teaching experience",
     },
     {
       icon: Building2,
+      img : f4,
       title: "Modern Infrastructure",
       description: "State-of-the-art facilities including labs, libraries, and sports complex",
     },
     {
       icon: Award,
       title: "Industry Recognition",
+      img : industry_recognition,
       description: "Accredited programs with excellent placement records",
     },
   ];
@@ -91,30 +108,9 @@ const Home = () => {
         </div>
       </section>
 
-      {/* Stats Section */}
-      <section className="py-12 bg-muted">
-        <div className="container mx-auto px-4">
-          <div className="grid grid-cols-2 md:grid-cols-4 gap-6">
-            {stats.map((stat, index) => (
-              <motion.div
-                key={stat.label}
-                initial={{ opacity: 0, y: 20 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.5, delay: index * 0.1 }}
-                viewport={{ once: true }}
-                className="text-center"
-              >
-                <stat.icon className="h-10 w-10 mx-auto mb-3 text-primary" />
-                <div className="text-3xl font-bold text-primary mb-1">{stat.value}</div>
-                <div className="text-sm text-muted-foreground">{stat.label}</div>
-              </motion.div>
-            ))}
-          </div>
-        </div>
-      </section>
 
       {/* Features Section */}
-      <section className="py-20">
+      <section className="py-10">
         <div className="container mx-auto px-4">
           <motion.div
             initial={{ opacity: 0, y: 20 }}
@@ -138,25 +134,114 @@ const Home = () => {
                 transition={{ duration: 0.5, delay: index * 0.1 }}
                 viewport={{ once: true }}
               >
-                <Card className="h-full hover:shadow-lg transition-all duration-300 hover:-translate-y-1 border-2 hover:border-primary">
-                  <CardHeader>
-                    <div className="h-12 w-12 bg-primary/10 rounded-lg flex items-center justify-center mb-4">
-                      <feature.icon className="h-6 w-6 text-primary" />
+                <Card className="overflow-hidden group hover:shadow-xl transition-all duration-300">
+                  {/* Image */}
+                  <div className="relative h-40 overflow-hidden">
+                    <img
+                      src={feature.img}
+                      alt={feature.title}
+                      className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110"
+                    />
+                    <div className="absolute inset-0 bg-black/30" />
+                  </div>
+
+                  {/* Content */}
+                  <CardHeader className="relative">
+                    <div className="absolute -top-8 left-6 h-14 w-14 bg-primary text-white rounded-xl flex items-center justify-center shadow-lg">
+                      <feature.icon className="h-7 w-7" />
                     </div>
-                    <CardTitle className="text-xl">{feature.title}</CardTitle>
+
+                    <CardTitle className="mt-6 text-xl">
+                      {feature.title}
+                    </CardTitle>
                   </CardHeader>
+
                   <CardContent>
-                    <CardDescription className="text-base">{feature.description}</CardDescription>
+                    <CardDescription className="text-base">
+                      {feature.description}
+                    </CardDescription>
                   </CardContent>
-                </Card>
+                </Card> 
+
               </motion.div>
             ))}
           </div>
         </div>
       </section>
 
+      {/* Students Life Section */}
+<section className="py-20 bg-background">
+  <div className="container mx-auto px-4 text-center mb-12">
+    <h2 className="text-3xl md:text-4xl font-bold text-primary mb-4">
+      Student Life at Arunodaya
+    </h2>
+    <p className="text-muted-foreground max-w-2xl mx-auto text-lg">
+      A glimpse into our vibrant student community, activities, and campus life
+    </p>
+  </div>
+
+  <div className="container mx-auto px-4 grid sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6">
+    {[
+      img8,
+      img4,
+      img1,
+      img7,
+      img6,
+      img5,
+      img2,
+      img3,
+    ].map((img, index) => (
+      <motion.div
+        key={index}
+        initial={{ opacity: 0, scale: 0.9 }}
+        whileInView={{ opacity: 1, scale: 1 }}
+        viewport={{ once: true }}
+        transition={{ duration: 0.5, delay: index * 0.1 }}
+        className="overflow-hidden rounded-xl shadow-lg group"
+      >
+        <img
+          src={img}
+          alt="Student Life"
+          className="w-full h-60 object-cover transition-transform duration-500 group-hover:scale-110"
+        />
+      </motion.div>
+    ))}
+  </div>
+</section>
+
+
+      <section
+        className="py-20 relative bg-fixed bg-cover bg-center"
+        style={{
+          backgroundImage: `url(${bg})`,
+        }}
+        >
+        {/* Overlay to improve text readability */}
+        <div className="absolute inset-0 bg-black/40 backdrop-blur-[1px]"></div>
+
+        <div className="container mx-auto px-4 relative z-10">
+          <div className="grid grid-cols-2 md:grid-cols-4 gap-8">
+            {stats.map((stat, index) => (
+              <motion.div
+                key={index}
+                initial={{ opacity: 0, scale: 0.9 }}
+                whileInView={{ opacity: 1, scale: 1 }}
+                viewport={{ once: true }}
+                transition={{ duration: 0.6, delay: index * 0.1 }}
+                className="text-center text-white"
+              >
+                <h3 className="text-4xl md:text-5xl font-bold mb-2">
+                  {stat.value}
+                </h3>
+                <p className="text-lg text-white/90">{stat.label}</p>
+              </motion.div>
+            ))}
+          </div>
+        </div>  
+      </section>
+
       {/* Testimonials Section */}
-      <section className="py-20 bg-muted">
+      <section className="py-20 bg-muted mb-5">
         <div className="container mx-auto px-4 text-center mb-12">
           <h2 className="text-3xl md:text-4xl font-bold text-primary mb-4">
             What Our Students Say
@@ -206,9 +291,9 @@ const Home = () => {
               return items.concat(items).map((t, i) => (
                 <Card
                   key={i}
-                  className="min-w-[280px] flex-shrink-0 p-6 shadow-lg bg-white rounded-xl border"
+                  className="min-w-[280px] bg-gradient-to-tr from-blue-200/10 to-red-200/30 flex-shrink-0 p-6 shadow-lg  rounded-xl border"
                 >
-                  <CardTitle className="text-xl mb-2">{t.name}</CardTitle>
+                  <CardTitle className="text-2xl text-center mb-2">{t.name}</CardTitle>
                   <CardDescription className="text-base">{t.review}</CardDescription>
                 </Card>
               ));
@@ -266,7 +351,7 @@ const Home = () => {
           </p>
         </div>
 
-        {/* Sliding Logos */}
+        
         <div className="overflow-hidden">
           <motion.div
             className="flex gap-12 items-center"
@@ -278,7 +363,6 @@ const Home = () => {
                 key={logo}
                 className="h-20 w-40 bg-white shadow-md rounded-xl flex items-center justify-center"
               >
-                {/* <h1>Wipro</h1> */}
                 <img
                   src={`https://via.placeholder.com/150?text=Company+${logo}`}
                   className="h-12 object-contain"
