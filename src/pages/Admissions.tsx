@@ -2,6 +2,18 @@ import { motion } from "framer-motion";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { FileText, Calendar, CheckCircle, Download, AlertCircle } from "lucide-react";
+import computerlab from "@/assets/computerlab.jpg"
+import sciencelab from "@/assets/general-science.png"
+import library from "@/assets/library.jpg"
+import bgadmission from "@/assets/bgadmission.png"
+
+
+const features = [
+  { title: "Experienced Faculty", desc: "Qualified and dedicated teaching staff" },
+  { title: "Modern Infrastructure", desc: "Labs, library, and smart classrooms" },
+  { title: "Career Guidance", desc: "Placement & higher education support" },
+  { title: "Holistic Growth", desc: "Sports, NCC, NSS & cultural activities" },
+];
 
 const Admissions = () => {
   const eligibility = [
@@ -40,6 +52,11 @@ const Admissions = () => {
 
   return (
     <div className="min-h-screen py-12">
+        <div className="w-full h-[260px] bg-cover bg-center mb-8 flex justify-center items-center"
+          style={{ backgroundImage: `url(${bgadmission})` }}
+        >
+          <h1 className="text-5xl text-white font-bold text-center" >Arunodaya Degree College</h1>
+        </div>
       <div className="container mx-auto px-4">
         <motion.div
           initial={{ opacity: 0, y: 20 }}
@@ -54,7 +71,7 @@ const Admissions = () => {
         </motion.div>
 
         {/* Important Notice */}
-        <motion.div
+        {/* <motion.div
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.6 }}
@@ -74,7 +91,120 @@ const Admissions = () => {
               </div>
             </CardContent>
           </Card>
-        </motion.div>
+        </motion.div> */}
+        <motion.div
+  initial={{ opacity: 0 }}
+  animate={{ opacity: 1 }}
+  transition={{ duration: 0.8 }}
+  className="relative mb-16 rounded-2xl overflow-hidden shadow-xl"
+>
+  <img
+    src="https://akm-img-a-in.tosshub.com/indiatoday/images/story/201905/BC-Science-May27-1_770.jpeg"
+    alt="College Campus"
+    className="w-full h-[420px] object-cover"
+  />
+  <div className="absolute inset-0 bg-black/50 flex items-center justify-center">
+    <div className="text-center text-white px-6">
+      <h2 className="text-3xl md:text-4xl font-bold mb-3">
+        Shaping Futures, Building Careers
+      </h2>
+      <p className="max-w-2xl mx-auto text-lg opacity-90">
+        Discover quality education, experienced faculty, and a vibrant campus life
+      </p>
+    </div>
+  </div>
+</motion.div>
+<motion.div className="mb-16">
+  <Card>
+    <CardHeader>
+      <CardTitle>Facilities</CardTitle>
+    </CardHeader>
+    <CardContent className="grid md:grid-cols-3 gap-6 text-center">
+      <div>
+        <img src={computerlab} alt="" />
+        <h4 className="font-semibold">Computer Labs</h4>
+        <p className="text-sm text-muted-foreground">
+          Well-equipped labs with internet access.
+        </p>
+      </div>
+      <div>
+        <img src={sciencelab} alt="" />
+        <h4 className="font-semibold">Science Labs</h4>
+        <p className="text-sm text-muted-foreground">
+          Fully functional labs for practical learning.
+        </p>
+      </div>
+      <div>
+        <img src={library} alt="" />
+        <h4 className="font-semibold">Library</h4>
+        <p className="text-sm text-muted-foreground">
+          Rich collection of books, journals, and digital resources.
+        </p>
+      </div>
+    </CardContent>
+  </Card>
+</motion.div>
+
+<motion.section
+      className="py-16"
+      initial={{ opacity: 0 }}
+      whileInView={{ opacity: 1 }}
+      transition={{ duration: 0.6 }}
+      viewport={{ once: true }}
+    >
+      {/* Section Heading */}
+      <motion.h2
+        className="text-3xl font-bold text-center text-brand-maroon mb-10"
+        initial={{ y: 30, opacity: 0 }}
+        whileInView={{ y: 0, opacity: 1 }}
+        transition={{ duration: 0.6 }}
+        viewport={{ once: true }}
+      >
+        Why Choose Arunodaya?
+      </motion.h2>
+
+      {/* Feature Cards */}
+      <motion.div
+        className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-6"
+        initial="hidden"
+        whileInView="visible"
+        viewport={{ once: true }}
+        variants={{
+          hidden: {},
+          visible: {
+            transition: {
+              staggerChildren: 0.15,
+            },
+          },
+        }}
+      >
+        {features.map((f) => (
+          <motion.div
+            key={f.title}
+            variants={{
+              hidden: { opacity: 0, y: 40 },
+              visible: { opacity: 1, y: 0 },
+            }}
+            transition={{ duration: 0.5, ease: "easeOut" }}
+            whileHover={{ y: -6 }}
+          >
+            <Card className="h-full hover:shadow-lg transition-shadow">
+              <CardContent className="pt-6 text-center">
+                <h4 className="font-semibold text-lg mb-2">
+                  {f.title}
+                </h4>
+                <p className="text-sm text-muted-foreground">
+                  {f.desc}
+                </p>
+              </CardContent>
+            </Card>
+          </motion.div>
+        ))}
+      </motion.div>
+    </motion.section>
+
+
+
 
         <div className="grid lg:grid-cols-3 gap-8 mb-12">
           {/* Eligibility Criteria */}
