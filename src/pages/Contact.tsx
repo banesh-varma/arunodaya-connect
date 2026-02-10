@@ -111,6 +111,7 @@ const Contact = () => {
   return (
     <div className="min-h-screen py-12">
       <div className="container mx-auto px-4">
+        <img src="" alt="" />
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
@@ -154,13 +155,14 @@ const Contact = () => {
             transition={{ duration: 0.6 }}
             viewport={{ once: true }}
           >
-            <Card className="bg-gradient-to-br from-blue-50 to-indigo-50 dark:from-slate-900 dark:to-slate-800 border-indigo-200 dark:border-slate-700">
+            {/* <Card className="bg-gradient-to-br from-blue-50 to-indigo-50 dark:from-slate-900 dark:to-slate-800 border-indigo-200 dark:border-slate-700"> */}
+            <Card className="bg-gradient-to-br from-[#acc5eb] via-[#b3d2f2] to-[#a6c2fe]">
               <CardHeader>
-                <CardTitle className="text-transparent bg-clip-text bg-gradient-to-r from-blue-600 to-indigo-600">Send us a Message</CardTitle>
+                <CardTitle className="text-primary font-bold">Send us a Message</CardTitle>
               </CardHeader>
               <CardContent>
                 {/* Contact Form */}
-          <form onSubmit={handleSubmit} className="space-y-6 max-w-3xl mx-auto">
+          <form onSubmit={handleSubmit} className="space-y-4 max-w-3xl mx-auto">
           {/* NAME */}
           <div>
               <label className="font-medium">Full Name</label>
@@ -169,6 +171,7 @@ const Contact = () => {
                 name="name"
                 value={form.name}
                 onChange={handleChange}
+                className="rounded mt-1"
                 placeholder="Enter your full name"
               />
               {errors.name && <p className="text-red-500 text-sm">{errors.name}</p>}
@@ -181,6 +184,7 @@ const Contact = () => {
                 type="email"
                 name="email"
                 value={form.email}
+                className="rounded mt-1"
                 onChange={handleChange}
                 placeholder="your@email.com"
               />
@@ -192,6 +196,7 @@ const Contact = () => {
               <label className="font-medium">Phone Number</label>
               <Input
                 type="tel"
+                className="rounded mt-1"
                 name="phone"
                 value={form.phone}
                 onChange={handleChange}
@@ -205,6 +210,7 @@ const Contact = () => {
               <label className="font-medium">Subject</label>
               <Input
                 type="text"
+                className="rounded mt-1"
                 name="subject"
                 value={form.subject}
                 onChange={handleChange}
@@ -223,7 +229,7 @@ const Contact = () => {
                 value={form.message}
                 onChange={handleChange}
                 placeholder="Write your message..."
-                className="min-h-[150px]"
+                className="min-h-[150px] rounded mt-1"
               />
               {errors.message && (
                 <p className="text-red-500 text-sm">{errors.message}</p>
@@ -245,7 +251,7 @@ const Contact = () => {
             transition={{ duration: 0.6 }}
             viewport={{ once: true }}
           >
-            <Card className="h-full bg-gradient-to-br from-blue-50 to-indigo-50 dark:from-slate-900 dark:to-slate-800 border-indigo-200 dark:border-slate-700">
+            <Card className="h-full">
               <CardHeader>
                 <CardTitle className="text-transparent bg-clip-text bg-gradient-to-r from-blue-600 to-indigo-600">Our Location</CardTitle>
               </CardHeader>
@@ -260,26 +266,6 @@ const Contact = () => {
             </Card>
           </motion.div>
         </div>
-
-        {/* Visit Us CTA */}
-        {/* <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.6 }}
-          viewport={{ once: true }}
-        >
-          <Card className="bg-gradient-to-r from-primary to-secondary text-primary-foreground">
-            <CardContent className="pt-6 text-center">
-              <h3 className="text-3xl font-bold mb-4">Visit Our Campus</h3>
-              <p className="text-lg mb-6 text-primary-foreground/90 max-w-2xl mx-auto">
-                We welcome you to visit our campus and experience our facilities firsthand. Schedule a campus tour to see what makes Arunodaya special.
-              </p>
-              <Button variant="secondary" size="lg" className="font-semibold">
-                Schedule a Campus Tour
-              </Button>
-            </CardContent>
-          </Card>
-        </motion.div> */}
       </div>
     </div>
   );
