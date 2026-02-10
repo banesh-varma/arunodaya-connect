@@ -1,6 +1,9 @@
 import { motion } from "framer-motion";
 import { Card, CardContent } from "@/components/ui/card";
 import { Target, Eye, Heart, Award } from "lucide-react";
+import mission from "@/assets/mission.png";
+import vision from "@/assets/vision.png";
+
 
 const About = () => {
   const values = [
@@ -22,7 +25,7 @@ const About = () => {
   ];
 
   return (
-    <div className="min-h-screen py-12">
+    <div className="min-h-screen py-12 bg-[url(`${logo}`)]">
       <div className="container mx-auto px-4">
         {/* Header */}
         <motion.div
@@ -47,15 +50,38 @@ const About = () => {
           >
             <Card className="h-full border-2 border-primary/20 hover:border-primary transition-colors">
               <CardContent className="pt-6">
-                <div className="flex items-center gap-3 mb-4">
-                  <div className="h-12 w-12 bg-primary/10 rounded-lg flex items-center justify-center">
-                    <Target className="h-6 w-6 text-primary" />
+                <div className="grid md:grid-cols-2 gap-6 items-center">
+                  
+                  {/* LEFT – Content */}
+                  <div>
+                    <div className="flex items-center gap-3 mb-4">
+                      <div className="h-12 w-12 bg-primary/10 rounded-lg flex items-center justify-center">
+                        <Target className="h-6 w-6 text-primary" />
+                      </div>
+                      <h2 className="text-2xl font-bold text-primary">
+                        Our Mission
+                      </h2>
+                    </div>
+
+                    <p className="text-muted-foreground leading-relaxed">
+                      To provide quality higher education that empowers students with
+                      knowledge, skills, and values necessary for personal growth and
+                      professional success. We are committed to fostering an inclusive
+                      learning environment that encourages critical thinking, creativity,
+                      and social responsibility.
+                    </p>
                   </div>
-                  <h2 className="text-2xl font-bold text-primary">Our Mission</h2>
+
+                  {/* RIGHT – Image */}
+                  <div className="flex justify-center">
+                    <img
+                      src= {mission}
+                      alt="Our Mission"
+                      className="max-h-56 object-contain rounded-lg"
+                    />
+                  </div>
+
                 </div>
-                <p className="text-muted-foreground leading-relaxed">
-                  To provide quality higher education that empowers students with knowledge, skills, and values necessary for personal growth and professional success. We are committed to fostering an inclusive learning environment that encourages critical thinking, creativity, and social responsibility.
-                </p>
               </CardContent>
             </Card>
           </motion.div>
@@ -68,15 +94,38 @@ const About = () => {
           >
             <Card className="h-full border-2 border-secondary/20 hover:border-secondary transition-colors">
               <CardContent className="pt-6">
-                <div className="flex items-center gap-3 mb-4">
-                  <div className="h-12 w-12 bg-secondary/10 rounded-lg flex items-center justify-center">
-                    <Eye className="h-6 w-6 text-secondary" />
+                <div className="grid md:grid-cols-2 gap-6 items-center">
+
+                  {/* LEFT – Content */}
+                  <div>
+                    <div className="flex items-center gap-3 mb-4">
+                      <div className="h-12 w-12 bg-secondary/10 rounded-lg flex items-center justify-center">
+                        <Eye className="h-6 w-6 text-secondary" />
+                      </div>
+                      <h2 className="text-2xl font-bold text-secondary">
+                        Our Vision
+                      </h2>
+                    </div>
+
+                    <p className="text-muted-foreground leading-relaxed">
+                      To be a leading institution of higher education in India, recognized
+                      for academic excellence, innovative teaching methodologies, and
+                      holistic student development. We aspire to create graduates who are
+                      not only academically competent but also socially conscious and
+                      ethically responsible citizens.
+                    </p>
                   </div>
-                  <h2 className="text-2xl font-bold text-secondary">Our Vision</h2>
+
+                  {/* RIGHT – Image */}
+                  <div className="flex justify-center">
+                    <img
+                      src={vision}
+                      alt="Our Vision"
+                      className="max-h-56 object-contain rounded-lg"
+                    />
+                  </div>
+
                 </div>
-                <p className="text-muted-foreground leading-relaxed">
-                  To be a leading institution of higher education in India, recognized for academic excellence, innovative teaching methodologies, and holistic student development. We aspire to create graduates who are not only academically competent but also socially conscious and ethically responsible citizens.
-                </p>
               </CardContent>
             </Card>
           </motion.div>

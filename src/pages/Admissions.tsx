@@ -272,46 +272,8 @@ const Admissions = () => {
         </div>
 
         {/* Admission Timeline */}
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.6 }}
-          viewport={{ once: true }}
-          className="mb-12"
-        >
-          <Card>
-            <CardHeader>
-              <CardTitle className="flex items-center gap-2">
-                <Calendar className="h-6 w-6 text-primary" />
-                Admission Timeline
-              </CardTitle>
-            </CardHeader>
-            <CardContent>
-              <div className="space-y-4">
-                {timeline.map((item, index) => (
-                  <motion.div
-                    key={item.step}
-                    initial={{ opacity: 0, x: -20 }}
-                    whileInView={{ opacity: 1, x: 0 }}
-                    transition={{ duration: 0.4, delay: index * 0.1 }}
-                    viewport={{ once: true }}
-                    className="flex items-center gap-4"
-                  >
-                    <div className="flex-shrink-0 w-32 text-right">
-                      <span className="text-sm font-semibold text-primary">{item.date}</span>
-                    </div>
-                    <div className="flex-shrink-0">
-                      <div className="h-3 w-3 rounded-full bg-primary" />
-                    </div>
-                    <div className="flex-1">
-                      <p className="font-medium">{item.step}</p>
-                    </div>
-                  </motion.div>
-                ))}
-              </div>
-            </CardContent>
-          </Card>
-        </motion.div>
+        
+        
 
         {/* Required Documents */}
         <motion.div
